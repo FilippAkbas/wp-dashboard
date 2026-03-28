@@ -1,0 +1,30 @@
+services:
+  dashboard:
+    build: .
+    container_name: dashboard
+    restart: unless-stopped
+    ports:
+      - "8443:80"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /opt/wordpress:/opt/wordpress
+      - ./storage:/var/www/html/storage
+      - ./database:/var/www/html/database
+      - ./.env:/var/www/html/.env:ro
+      - ./public/build:/var/www/html/public/build:ro
+      - ./resources/views:/var/www/html/resources/views:ro
+      - ./app:/var/www/html/app:ro
+      - ./config:/var/www/html/config:ro
+      - ./routes:/var/www/html/routes:ro
+    environment:
+      - APP_ENV=production
+      - APP_DEBUG=false
+    networks:
+      - proxy
+      - backend
+
+networks:
+  proxy:
+    external: true
+  backend:
+    external: true
